@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baant — split expenses with friends</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Baant (बाँट = "share / divide" in Hindi). -->
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ब</span><span class="brand-name">Baant</span></div>
+    <p class="tagline">Split fair. Stay friends.</p>
+  </header>
+
+  <main class="layout">
+    <!-- ===== GROUP + MEMBERS (Milestone 4) ===== -->
+    <section class="card" aria-labelledby="group-heading">
+      <h2 id="group-heading">Group</h2>
+      <label for="group-name">Group name</label>
+      <input id="group-name" type="text" maxlength="40" placeholder="e.g. Flat 4B">
+
+      <h3>Members</h3>
+      <form id="member-form" class="inline-form">
+        <label for="member-name" class="visually-hidden">Member name</label>
+        <input id="member-name" type="text" maxlength="30" placeholder="Name" required>
+        <button type="submit">Add</button>
+      </form>
+      <p id="member-error" class="error" role="alert"></p>
+      <ul id="member-list" class="chip-list"></ul>
+      <p id="member-empty" class="empty">No members yet. Add at least two.</p>
+    </section>
+
+    <!-- ===== ADD EXPENSE (Milestone 5) ===== -->
+    <section class="card" aria-labelledby="expense-heading">
+      <h2 id="expense-heading">Add expense</h2>
+      <form id="expense-form">
+        <label for="expense-desc">Description</label>
+        <input id="expense-desc" type="text" maxlength="60" placeholder="e.g. Groceries, Dinner">
+
+        <label for="expense-amount">Amount (₹)</label>
+        <input id="expense-amount" type="text" inputmode="decimal" placeholder="e.g. 450.50">
+
+        <label for="expense-payer">Paid by</label>
+        <select id="expense-payer"></select>
+
+        <fieldset>
+          <legend>Split among</legend>
+          <div id="expense-split"></div>
+        </fieldset>
+
+        <p id="expense-error" class="error" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="submit" id="expense-submit">Add expense</button>
+          <button type="button" id="expense-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== EXPENSE LIST (Milestone 5) ===== -->
+    <section class="card wide" aria-labelledby="list-heading">
+      <h2 id="list-heading">Expenses</h2>
+      <ul id="expense-list" class="expense-list"></ul>
+      <p id="expense-empty" class="empty">No expenses yet.</p>
+    </section>
+
+    <!-- ===== BALANCES (Milestone 6) ===== -->
+    <section class="card" aria-labelledby="balance-heading">
+      <h2 id="balance-heading">Balances</h2>
+      <ul id="balance-list" class="balance-list"></ul>
+    </section>
+
+    <!-- ===== SETTLE UP (Milestone 7) ===== -->
+    <section class="card" aria-labelledby="settle-heading">
+      <h2 id="settle-heading">Settle up</h2>
+      <ol id="settle-list" class="settle-list"></ol>
+      <p id="settle-empty" class="empty">Everyone is even.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">Built by Mohd Nadeem Ansari · Data stays in this browser</footer>
+
+  <!-- Order matters: split.js defines the money functions that app.js uses. -->
+  <script src="js/split.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

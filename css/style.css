@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Baant — Layout & Styles (Milestone 2)
+   Mobile-first: base rules target phones, @media widens for laptops/desktops.
+   ========================================================================== */
+
+:root {
+  --brand: #5b21b6;
+  --brand-dark: #4c1d95;
+  --brand-light: #ede9fe;
+  --bg: #f5f3ff;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --danger: #b91c1c;
+  --success: #15803d;
+  --radius: 0.75rem;
+  --shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Header & Footer ----- */
+.site-header {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 1.35rem;
+}
+
+.tagline {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.site-footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1.25rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ----- Main Layout (Mobile-first Grid) ----- */
+.layout {
+  width: 100%;
+  max-width: 980px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .card.wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- Cards ----- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(91, 33, 182, 0.08);
+  min-width: 0; /* prevents long text from overflowing grid cell */
+}
+
+.card h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+  color: var(--brand-dark);
+}
+
+.card h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* ----- Forms & Inputs ----- */
+label,
+legend {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.inline-form {
+  display: flex;
+  gap: 0
